@@ -1,0 +1,112 @@
+[
+  {
+    "id": "0c5c341d-28e2-417d-a7b5-fdd90d6e6959",
+    "studentName": "Bayan Dauletkyzy",
+    "studentId": "253527",
+    "input": {
+      "wakeUpTime": "07:00",
+      "fallAsleepMinutes": 15
+    },
+    "result": {
+      "options": [
+        {
+          "cycles": 4,
+          "sleepHours": 6,
+          "bedtime": "00:45"
+        },
+        {
+          "cycles": 5,
+          "sleepHours": 7.5,
+          "bedtime": "23:15"
+        },
+        {
+          "cycles": 6,
+          "sleepHours": 9,
+          "bedtime": "21:45"
+        }
+      ]
+    },
+    "createdAt": "2026-12-15T08:07:15.104Z"
+  },
+  {
+    "id": "c2b320c5-034c-4302-a9cb-714fd43e215f",
+    "input": {
+      "wakeUpTime": "07:00",
+      "fallAsleepMinutes": 15
+    },
+    "result": {
+      "options": [
+        {
+          "cycles": 4,
+          "sleepHours": 6,
+          "bedtime": "00:45"
+        },
+        {
+          "cycles": 5,
+          "sleepHours": 7.5,
+          "bedtime": "23:15"
+        },
+        {
+          "cycles": 6,
+          "sleepHours": 9,
+          "bedtime": "21:45"
+        }
+      ]
+    },
+    "createdAt": "2026-12-15T08:26:47.815Z"
+  },
+  {
+    "id": "8b5fcdae-b9e8-4ed4-a920-04c1a610c1fa",
+    "input": {
+      "wakeUpTime": "07:00",
+      "fallAsleepMinutes": 15
+    },
+    "result": {
+      "options": [
+        {
+          "cycles": 4,
+          "sleepHours": 6,
+          "bedtime": "00:45"
+        },
+        {
+          "cycles": 5,
+          "sleepHours": 7.5,
+          "bedtime": "23:15"
+        },
+        {
+          "cycles": 6,
+          "sleepHours": 9,
+          "bedtime": "21:45"
+        }
+      ]
+    },
+    "createdAt": "2026-12-15T08:27:21.975Z"
+  },
+  {
+    "id": "a939e9f5-f76e-4408-8ab9-223bbbec8110",
+    "input": {
+      "wakeUpTime": "07:00",
+      "fallAsleepMinutes": 15
+    },
+    "result": {
+      "options": [
+        {
+          "cycles": 4,
+          "sleepHours": 6,
+          "bedtime": "00:45"
+        },
+        {
+          "cycles": 5,
+          "sleepHours": 7.5,
+          "bedtime": "23:15"
+        },
+        {
+          "cycles": 6,
+          "sleepHours": 9,
+          "bedtime": "21:45"
+        }
+      ]
+    },
+    "createdAt": "2026-12-15T08:32:13.433Z"
+  }
+]
