@@ -1,0 +1,1 @@
+I used ChatGPT to understand the assignment, learn how parts of the Node.js code work, and find bugs. I set up and ran the project on my computer, ran all six calculator tests, and checked the form in my browser and the API in Postman.
