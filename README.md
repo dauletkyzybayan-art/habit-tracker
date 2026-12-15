@@ -42,7 +42,7 @@ requests do not overwrite each other's entries.
 
 ### Calculator form
 
-![Calculator form](screenshots/form.png)
+![Calculator form](screenshots/form.webp)
 
 ### Calculation result
 
