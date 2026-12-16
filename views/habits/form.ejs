@@ -1,0 +1,16 @@
+<% const title=id?'Edit habit':'New habit' %>
+<%- include('../partials/header',{title}) %>
+<a href="/habits">← My habits</a><h1><%= title %></h1>
+<% if(message){ %><p role="alert"><%= message %></p><% } %>
+<form class="grid" method="post" action="/habits<%= id?'/'+id:'' %>">
+<% for(const [key,label,choices] of [['name','Habit name'],['frequency','Frequency',frequencies],['targetPerWeek','Times per week'],['category','Category',categories],['startDate','Start date'],['archived','Archived',['false','true']]]){ %>
+<label><%= label %>
+<% if(choices){ %><select name="<%= key %>" required>
+<% for(const choice of choices){ %><option value="<%= choice %>" <%= String(h[key])===choice?'selected':'' %>><%= choice==='true'?'Yes':choice==='false'?'No':choice %></option><% } %>
+</select>
+<% }else if(key==='name'){ %><input name="name" required minlength="2" maxlength="80" value="<%= h.name %>">
+<% }else if(key==='startDate'){ %><input type="date" required name="startDate" value="<%= h.startDate %>">
+<% }else{ %><input type="number" required min="1" max="7" step="1" name="targetPerWeek" value="<%= h.targetPerWeek %>"><% } %>
+<b role="alert"><%= errors[key] %></b></label><% } %>
+<button>Save habit</button></form>
+<%- include('../partials/footer') %>

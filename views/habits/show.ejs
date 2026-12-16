@@ -1,0 +1,9 @@
+<%- include('../partials/header',{title:h.name}) %>
+<a href="/habits">← My habits</a>
+<% if(['updated','created'].includes(msg)){ %><p>Habit <%= msg %>.</p><% } %>
+<h1><%= h.name %></h1><section class="grid">
+<% for(const [label,value] of [['Frequency',h.frequency],['Weekly goal',h.targetPerWeek],['Category',h.category],['Start date',h.startDate],['Archived',h.archived?'Yes':'No'],['ID',h.id],['Created',h.createdAt],['Updated',h.updatedAt]]){ %>
+<div><small><%= label %></small><%= value %></div><% } %>
+</section><div class="row"><a class="btn" href="/habits/<%= h.id %>/edit">Edit habit</a>
+<form method="post" action="/habits/<%= h.id %>/delete" onsubmit="return confirm('Delete this habit?')"><button class="danger">Delete</button></form></div>
+<%- include('../partials/footer') %>

@@ -1,1 +1,3 @@
-module.exports=require('express').Router().get('/',require('../controllers/calculator.controller'))
+module.exports = require('express')
+  .Router()
+  .get('/', require('../controllers/calculator.controller'));
