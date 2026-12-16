@@ -1,0 +1,8 @@
+<%- include('partials/header',{title:'Sleep calculator'}) %>
+<small>90-MINUTE CYCLES</small><h1>Sleep calculator</h1>
+<form class="row"><label>Wake-up time<input type="time" required name="wakeUpTime" value="<%= q.wakeUpTime??'07:00' %>"></label>
+<label>Minutes to fall asleep<input type="number" min="0" max="120" name="fallAsleepMinutes" value="<%= q.fallAsleepMinutes??15 %>"></label>
+<button>Calculate</button></form>
+<% for(const error of Object.values(errors)){ %><p role="alert"><%= error %></p><% } %>
+<% for(const o of options){ %><article><strong><%= o.bedtime %></strong><span><%= o.cycles %> cycles · <%= o.sleepHours %> hours</span></article><% } %>
+<%- include('partials/footer') %>
