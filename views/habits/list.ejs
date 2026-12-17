@@ -1,0 +1,60 @@
+<%- include('../partials/header', { title: 'Habits' }) %>
+<div class="row">
+  <h1>My habits</h1>
+  <a href="/habits/new" class="btn">+ New habit</a>
+</div>
+<% if (query.msg === 'deleted') { %>
+  <p>Habit deleted.</p>
+<% } %>
+
+<form class="filters">
+  <label>Search
+    <input name="q" placeholder="Find a habit" value="<%= query.q %>">
+  </label>
+
+
+  <label>Category
+    <select name="category">
+      <option value="">All</option>
+      <% for (const category of categories) { %>
+        <option <%= query.category === category ? 'selected' : '' %>><%= category %></option>
+      <% } %>
+    </select>
+  </label>
+
+  <label>Sort by
+    <select name="sort">
+      <option value="name">Name</option>
+      <option value="startDate" <%= query.sort === 'startDate' ? 'selected' : '' %>>Start date</option>
+    </select>
+  </label>
+
+  <label>Order
+    <select name="order">
+      <option value="asc">Ascending</option>
+      <option value="desc" <%= query.order === 'desc' ? 'selected' : '' %>>Descending</option>
+    </select>
+  </label>
+  <button>Apply</button>
+</form>
+
+<div class="row">
+  <p><%= habits.length %> found</p>
+  <a href="/habits">Reset filters</a>
+</div>
+
+<% for (const habit of habits) { %>
+  <article>
+    <div>
+      <small><%= habit.category %> <%= habit.archived ? '· Archived' : '' %></small>
+      <a class="name" href="/habits/<%= habit.id %>"><%= habit.name %></a>
+    </div>
+    <span><%= habit.frequency %> · <%= habit.targetPerWeek %>× / week</span>
+    <a href="/habits/<%= habit.id %>/edit">Edit</a>
+  </article>
+<% } %>
+<% if (habits.length === 0) { %>
+  <p>No habits found. Try resetting the filters.</p>
+<% } %>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,53 @@
+<% const title = id ? 'Edit habit' : 'New habit' %>
+<%- include('../partials/header', { title }) %>
+<a href="/habits">← My habits</a>
+<h1><%= title %></h1>
+<% if (message) { %>
+  <p role="alert"><%= message %></p>
+<% } %>
+
+<form class="grid" method="post" action="<%= id ? '/habits/' + id : '/habits' %>">
+  <label>Habit name
+    <input name="name" required minlength="2" maxlength="80" value="<%= habit.name %>">
+    <b role="alert"><%= errors.name %></b>
+  </label>
+
+  <label>Frequency
+    <select name="frequency" required>
+      <% for (const frequency of frequencies) { %>
+        <option value="<%= frequency %>" <%= habit.frequency === frequency ? 'selected' : '' %>><%= frequency %></option>
+      <% } %>
+    </select>
+    <b role="alert"><%= errors.frequency %></b>
+  </label>
+
+  <label>Times per week
+    <input name="targetPerWeek" type="number" required min="1" max="7" step="1" value="<%= habit.targetPerWeek %>">
+    <b role="alert"><%= errors.targetPerWeek %></b>
+  </label>
+
+  <label>Category
+    <select name="category" required>
+      <% for (const category of categories) { %>
+        <option value="<%= category %>" <%= habit.category === category ? 'selected' : '' %>><%= category %></option>
+      <% } %>
+    </select>
+    <b role="alert"><%= errors.category %></b>
+  </label>
+
+  <label>Start date
+    <input type="date" required name="startDate" value="<%= habit.startDate %>">
+    <b role="alert"><%= errors.startDate %></b>
+  </label>
+
+  <label>Archived
+    <select name="archived" required>
+      <option value="false">No</option>
+      <option value="true" <%= String(habit.archived) === 'true' ? 'selected' : '' %>>Yes</option>
+    </select>
+    <b role="alert"><%= errors.archived %></b>
+  </label>
+
+  <button>Save habit</button>
+</form>
+<%- include('../partials/footer') %>

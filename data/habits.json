@@ -1,0 +1,90 @@
+[
+  {
+    "id": "d045cb01-7682-431f-8f5d-21a2a9dc574d",
+    "name": "Morning stretch",
+    "frequency": "daily",
+    "targetPerWeek": 7,
+    "category": "Health",
+    "startDate": "2026-12-01",
+    "archived": false,
+    "createdAt": "2026-12-01T07:00:00.000Z",
+    "updatedAt": "2026-12-01T07:00:00.000Z"
+  },
+  {
+    "id": "7098f61e-6bef-41bf-aa1b-e00eb7a8ad0b",
+    "name": "Read ten pages",
+    "frequency": "daily",
+    "targetPerWeek": 7,
+    "category": "Study",
+    "startDate": "2026-12-02",
+    "archived": false,
+    "createdAt": "2026-12-02T07:00:00.000Z",
+    "updatedAt": "2026-12-02T07:00:00.000Z"
+  },
+  {
+    "id": "d051167a-dc6a-49d3-90a6-ef44a823c43b",
+    "name": "Walk after lunch",
+    "frequency": "weekly",
+    "targetPerWeek": 5,
+    "category": "Health",
+    "startDate": "2026-12-03",
+    "archived": false,
+    "createdAt": "2026-12-03T07:00:00.000Z",
+    "updatedAt": "2026-12-03T07:00:00.000Z"
+  },
+  {
+    "id": "c941a43d-9a87-462e-961a-fa547c7116b0",
+    "name": "Plan with Bayan Dauletkyzy",
+    "frequency": "weekly",
+    "targetPerWeek": 1,
+    "category": "Personal",
+    "startDate": "2026-12-04",
+    "archived": false,
+    "createdAt": "2026-12-04T07:00:00.000Z",
+    "updatedAt": "2026-12-04T07:00:00.000Z"
+  },
+  {
+    "id": "58d6c401-b59c-4c63-88e2-3b524729f050",
+    "name": "Review English words",
+    "frequency": "daily",
+    "targetPerWeek": 7,
+    "category": "Study",
+    "startDate": "2026-12-05",
+    "archived": false,
+    "createdAt": "2026-12-05T07:00:00.000Z",
+    "updatedAt": "2026-12-05T07:00:00.000Z"
+  },
+  {
+    "id": "f7c1cbff-7755-4b01-b3d5-a9f01b522a2b",
+    "name": "Swim at the pool",
+    "frequency": "weekly",
+    "targetPerWeek": 2,
+    "category": "Fitness",
+    "startDate": "2026-12-06",
+    "archived": false,
+    "createdAt": "2026-12-06T07:00:00.000Z",
+    "updatedAt": "2026-12-06T07:00:00.000Z"
+  },
+  {
+    "id": "9a49f376-1cf3-4e68-9882-461cd8874dd4",
+    "name": "Write a journal entry",
+    "frequency": "daily",
+    "targetPerWeek": 7,
+    "category": "Personal",
+    "startDate": "2026-12-07",
+    "archived": false,
+    "createdAt": "2026-12-07T07:00:00.000Z",
+    "updatedAt": "2026-12-07T07:00:00.000Z"
+  },
+  {
+    "id": "c41f2b25-09a5-458a-bd03-e38ab2609dc2",
+    "name": "Call family",
+    "frequency": "weekly",
+    "targetPerWeek": 2,
+    "category": "Personal",
+    "startDate": "2026-12-08",
+    "archived": true,
+    "createdAt": "2026-12-08T07:00:00.000Z",
+    "updatedAt": "2026-12-08T07:00:00.000Z"
+  }
+]
