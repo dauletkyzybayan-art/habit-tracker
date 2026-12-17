@@ -1,19 +1,60 @@
-<%- include('../partials/header',{title:'Habits'}) %>
-<small>WEEKLY PLANNER</small>
-<div class="row"><h1>My habits</h1><a href="/habits/new" class="btn">+ New habit</a></div>
-<% if(query.msg==='deleted'){ %><p>Habit deleted.</p><% } %>
+<%- include('../partials/header', { title: 'Habits' }) %>
+<div class="row">
+  <h1>My habits</h1>
+  <a href="/habits/new" class="btn">+ New habit</a>
+</div>
+<% if (query.msg === 'deleted') { %>
+  <p>Habit deleted.</p>
+<% } %>
+
 <form class="filters">
-<label>Search<input name="q" placeholder="Find a habit" value="<%= query.q??'' %>"></label>
-<% for(const [key,label,choices] of [['frequency','Frequency',['',...frequencies]],['category','Category',['',...categories]],['sort','Sort by',sorts],['order','Order',['asc','desc']]]){ %>
-<label><%= label %><select name="<%= key %>">
-<% for(const v of choices){ %><option value="<%= v %>" <%= query[key]===v?'selected':'' %>><%= ({startDate:'Start date',targetPerWeek:'Weekly goal',asc:'Ascending',desc:'Descending'})[v]||v||'All' %></option><% } %>
-</select></label><% } %>
-<input type="hidden" name="limit" value="<%= query.limit||5 %>"><button>Apply</button></form>
-<div class="row"><p><%= total %> found · Page <%= query.page||1 %></p><a href="/habits">Reset filters</a></div>
-<% for(const h of rows){ %>
-<article><div><small><%= h.category %> <%= h.archived?'· Archived':'' %></small>
-<a class="name" href="/habits/<%= h.id %>"><%= h.name %></a></div>
-<span><%= h.frequency %> · <%= h.targetPerWeek %>× / week</span><a href="/habits/<%= h.id %>/edit">Edit</a></article>
-<% } if(!rows.length){ %><p>No habits on this page. Try resetting the filters.</p><% } %>
-<div class="row"><% if(prev){ %><a href="<%= prev %>">← Previous</a><% } if(next){ %><a href="<%= next %>">Next →</a><% } %></div>
+  <label>Search
+    <input name="q" placeholder="Find a habit" value="<%= query.q %>">
+  </label>
+
+
+  <label>Category
+    <select name="category">
+      <option value="">All</option>
+      <% for (const category of categories) { %>
+        <option <%= query.category === category ? 'selected' : '' %>><%= category %></option>
+      <% } %>
+    </select>
+  </label>
+
+  <label>Sort by
+    <select name="sort">
+      <option value="name">Name</option>
+      <option value="startDate" <%= query.sort === 'startDate' ? 'selected' : '' %>>Start date</option>
+    </select>
+  </label>
+
+  <label>Order
+    <select name="order">
+      <option value="asc">Ascending</option>
+      <option value="desc" <%= query.order === 'desc' ? 'selected' : '' %>>Descending</option>
+    </select>
+  </label>
+  <button>Apply</button>
+</form>
+
+<div class="row">
+  <p><%= habits.length %> found</p>
+  <a href="/habits">Reset filters</a>
+</div>
+
+<% for (const habit of habits) { %>
+  <article>
+    <div>
+      <small><%= habit.category %> <%= habit.archived ? '· Archived' : '' %></small>
+      <a class="name" href="/habits/<%= habit.id %>"><%= habit.name %></a>
+    </div>
+    <span><%= habit.frequency %> · <%= habit.targetPerWeek %>× / week</span>
+    <a href="/habits/<%= habit.id %>/edit">Edit</a>
+  </article>
+<% } %>
+<% if (habits.length === 0) { %>
+  <p>No habits found. Try resetting the filters.</p>
+<% } %>
+
 <%- include('../partials/footer') %>

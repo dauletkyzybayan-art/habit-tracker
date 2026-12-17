@@ -1,7 +1,6 @@
-module.exports = (req, res, next) =>
-  next(
-    Object.assign(new Error('Page or habit not found.'), {
-      name: 'NotFound',
-      status: 404,
-    }),
-  );
+module.exports = function notFound(req, res, next) {
+  const error = new Error('Page or habit not found.');
+  error.name = 'NotFound';
+  error.status = 404;
+  next(error);
+};

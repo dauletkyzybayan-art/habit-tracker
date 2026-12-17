@@ -1,67 +1,82 @@
-const repo = require('../models/habits.repository');
+const repository = require('../models/habits.repository');
 const { randomUUID } = require('node:crypto');
+
 const categories = ['Health', 'Study', 'Personal', 'Fitness'];
 const frequencies = ['daily', 'weekly'];
-const sorts = ['name', 'startDate', 'targetPerWeek'];
-Object.assign(exports, { categories, frequencies, sorts });
+const sorts = ['name', 'startDate'];
+
 function fail(name, message) {
-  throw Object.assign(new Error(message), { name });
+  const error = new Error(message);
+  error.name = name;
+  throw error;
 }
-exports.list = async function ({
-  q = '',
-  frequency = '',
-  category = '',
-  sort = 'name',
-  order = 'asc',
-}) {
-  if (
-    typeof q !== 'string' ||
-    !['', ...frequencies].includes(frequency) ||
-    !['', ...categories].includes(category) ||
-    !sorts.includes(sort) ||
-    !['asc', 'desc'].includes(order)
-  )
-    fail('BadQuery', 'Check search, filters and sorting options.');
-  const rows = await repo.all();
-  return rows
-    .filter(
-      (h) =>
-        (!frequency || h.frequency === frequency) &&
-        (!category || h.category === category) &&
-        [h.name, h.category, h.frequency].some((s) =>
-          s.toLowerCase().includes(q.trim().toLowerCase()),
-        ),
-    )
-    .sort(
-      (a, b) =>
-        String(a[sort]).localeCompare(String(b[sort]), 'en', {
-          numeric: true,
-        }) * (order === 'asc' ? 1 : -1),
+
+async function list(query) {
+  const { q = '', category = '', sort = 'name', order = 'asc' } = query;
+
+  if (typeof q !== 'string') fail('BadQuery', 'Enter one search term.');
+  if (category && !categories.includes(category)) fail('BadQuery', 'Invalid category.');
+  if (!sorts.includes(sort)) fail('BadQuery', 'Invalid sort field.');
+  if (order !== 'asc' && order !== 'desc') fail('BadQuery', 'Invalid order.');
+
+  let habits = await repository.all();
+  if (category) habits = habits.filter(habit => habit.category === category);
+
+  const search = q.trim().toLowerCase();
+  if (search) {
+    habits = habits.filter(habit =>
+      habit.name.toLowerCase().includes(search) ||
+      habit.category.toLowerCase().includes(search) ||
+      habit.frequency.includes(search)
     );
-};
-exports.get = async (id) => (await repo.all()).find((h) => h.id === id);
-function index(rows, id) {
-  const i = rows.findIndex((h) => h.id === id);
-  if (i < 0) fail('NotFound', 'Habit not found.');
-  return i;
+  }
+
+  habits.sort((a, b) => a[sort].localeCompare(b[sort]));
+  if (order === 'desc') habits.reverse();
+  return habits;
 }
-exports.save = (data, id) =>
-  repo.change((rows) => {
-    if (
-      rows.some(
-        (h) => h.id !== id && h.name.toLowerCase() === data.name.toLowerCase(),
-      )
-    )
+
+async function get(id) {
+  const habits = await repository.all();
+  return habits.find(habit => habit.id === id);
+}
+
+function checkName(habits, name, currentId) {
+  for (const habit of habits) {
+    if (habit.id === currentId) continue;
+    if (habit.name.toLowerCase() === name.toLowerCase()) {
       fail('Duplicate', 'This habit name is already in use.');
+    }
+  }
+}
+
+function create(data) {
+  return repository.change(habits => {
+    checkName(habits, data.name);
     const now = new Date().toISOString();
-    const i = id ? index(rows, id) : rows.length;
-    const habit = {
-      ...data,
-      id: id || randomUUID(),
-      createdAt: id ? rows[i].createdAt : now,
-      updatedAt: now,
-    };
-    rows[i] = habit;
+    const habit = { ...data, id: randomUUID(), createdAt: now, updatedAt: now };
+    habits.push(habit);
     return habit;
   });
-exports.remove = (id) => repo.change((rows) => rows.splice(index(rows, id), 1));
+}
+
+function update(id, data) {
+  return repository.change(habits => {
+    const habit = habits.find(item => item.id === id);
+    if (!habit) fail('NotFound', 'Habit not found.');
+    checkName(habits, data.name, id);
+    Object.assign(habit, data);
+    habit.updatedAt = new Date().toISOString();
+    return habit;
+  });
+}
+
+function remove(id) {
+  return repository.change(habits => {
+    const index = habits.findIndex(habit => habit.id === id);
+    if (index === -1) fail('NotFound', 'Habit not found.');
+    habits.splice(index, 1);
+  });
+}
+
+module.exports = { list, get, create, update, remove, categories, frequencies };

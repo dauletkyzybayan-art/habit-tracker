@@ -13,7 +13,7 @@ npm start
 ```
 
 Open http://localhost:3000 or set PORT. Use npm run dev for watch mode.
-The six A1 tests and eight A2 tests use node:test. Supertest is a development dependency. Tests write only to a temporary copy of the JSON file.
+Run npm test to check the six original A1 sleep calculator tests.
 
 ## Pages
 
@@ -21,7 +21,7 @@ The six A1 tests and eight A2 tests use node:test. Supertest is a development de
 |---|---|---|
 | GET | / | Home and links |
 | GET | /about | Student and variant |
-| GET | /habits | Search, filters, sorting and pagination |
+| GET | /habits | Search, filters and sorting |
 | GET | /habits/new | New habit form |
 | POST | /habits | Create and redirect to details (303) |
 | GET | /habits/:id | Habit details |
@@ -38,8 +38,8 @@ The six A1 tests and eight A2 tests use node:test. Supertest is a development de
 | GET | /api/habits/:id | One habit or 404 |
 | GET | /api/calculate?wakeUpTime=07:00&fallAsleepMinutes=15 | Input, sleep options and calculation time, or 400 |
 
-Try /habits?q=read&category=Study&frequency=daily&sort=startDate&order=desc&page=1&limit=5.
-Both list routes support case-insensitive q, category (Study, Fitness, Personal, Health), frequency (daily, weekly), sort (name, startDate, targetPerWeek) and order (asc, desc). Invalid filters or sorting return 400. Only HTML uses page and limit.
+Try /habits?q=read&category=Study&sort=startDate&order=desc.
+Both list routes support case-insensitive q, category (Study, Fitness, Personal, Health), sort (name, startDate) and order (asc, desc). Invalid filters or sorting return 400.
 
 ## Business rule and architecture
 
@@ -52,7 +52,7 @@ To demonstrate server validation, open /habits/new, fill the form, enter X as th
 ## Browser checks
 
 ### Filtered list
-![Daily habits sorted by start date](screenshots/filtered.png)
+![Study habits sorted by start date](screenshots/filtered.png)
 
 ### Form with multiple errors
 ![Validation messages](screenshots/errors.png)
@@ -66,3 +66,14 @@ To demonstrate server validation, open /habits/new, fill the form, enter X as th
 ### Escaped name
 The test created a habit named `<script>alert(1)</script>` in a temporary dataset. Chromium showed the literal name and opened no dialog.
 ![Escaped text](screenshots/escaped.png)
+
+## Follow one request in the code
+
+1. In views/habits/form.ejs, Save habit submits POST /habits.
+2. In app.js, express.urlencoded reads the form into req.body. The JSON parser and static middleware skip this form POST. The logger registers a finish callback and calls next().
+3. In routes/habits.routes.js, the POST / route runs checkHabit. It uses the same schema for creating and editing.
+4. In middlewares/validate.js, checkForm checks each field. If name is X, the minimum length of 2 in habit-schema.js fails. next(error) skips controller.create and the normal 404 handler.
+5. In middlewares/error-handler.js, errorHandler sends HTTP 400 and renders the form with the old input and messages. The logger prints the final status. No file is changed.
+6. With valid input, next() leads to controller.create, then service.create. The service checks the name. A duplicate returns 409. Otherwise the repository saves the habits and a 303 redirect opens the details page with GET.
+
+For a small live change, try raising the minimum name length from 2 to 3 in both habit-schema.js and the minlength attribute in form.ejs. Test a two-letter name and a three-letter name. Restore 2 afterwards.

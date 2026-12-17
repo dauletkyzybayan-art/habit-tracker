@@ -1,9 +1,25 @@
-<%- include('../partials/header',{title:h.name}) %>
+<%- include('../partials/header', { title: habit.name }) %>
 <a href="/habits">← My habits</a>
-<% if(['updated','created'].includes(msg)){ %><p>Habit <%= msg %>.</p><% } %>
-<h1><%= h.name %></h1><section class="grid">
-<% for(const [label,value] of [['Frequency',h.frequency],['Weekly goal',h.targetPerWeek],['Category',h.category],['Start date',h.startDate],['Archived',h.archived?'Yes':'No'],['ID',h.id],['Created',h.createdAt],['Updated',h.updatedAt]]){ %>
-<div><small><%= label %></small><%= value %></div><% } %>
-</section><div class="row"><a class="btn" href="/habits/<%= h.id %>/edit">Edit habit</a>
-<form method="post" action="/habits/<%= h.id %>/delete" onsubmit="return confirm('Delete this habit?')"><button class="danger">Delete</button></form></div>
+<% if (msg === 'created' || msg === 'updated') { %>
+  <p>Habit <%= msg %>.</p>
+<% } %>
+
+<h1><%= habit.name %></h1>
+<section class="grid">
+  <div><small>Frequency</small><%= habit.frequency %></div>
+  <div><small>Weekly goal</small><%= habit.targetPerWeek %></div>
+  <div><small>Category</small><%= habit.category %></div>
+  <div><small>Start date</small><%= habit.startDate %></div>
+  <div><small>Archived</small><%= habit.archived ? 'Yes' : 'No' %></div>
+  <div><small>ID</small><%= habit.id %></div>
+  <div><small>Created</small><%= habit.createdAt %></div>
+  <div><small>Updated</small><%= habit.updatedAt %></div>
+</section>
+
+<div class="row">
+  <a class="btn" href="/habits/<%= habit.id %>/edit">Edit habit</a>
+  <form method="post" action="/habits/<%= habit.id %>/delete" onsubmit="return confirm('Delete this habit?')">
+    <button class="danger">Delete</button>
+  </form>
+</div>
 <%- include('../partials/footer') %>

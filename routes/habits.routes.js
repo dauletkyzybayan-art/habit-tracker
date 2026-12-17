@@ -1,14 +1,18 @@
 const router = require('express').Router();
-const c = require('../controllers/habits.controller');
-const load = require('../middlewares/load-item');
-const check = require('../middlewares/validate')(
-  require('../middlewares/habit-schema'),
-);
-router.get('/', c.list);
-router.get('/new', c.form);
-router.post('/', check, c.save);
-router.get('/:id', load, c.show);
-router.get('/:id/edit', load, c.form);
-router.post('/:id', load, check, c.save);
-router.post('/:id/delete', load, c.remove);
+const controller = require('../controllers/habits.controller');
+const loadItem = require('../middlewares/load-item');
+const validate = require('../middlewares/validate');
+const schema = require('../middlewares/habit-schema');
+
+const checkHabit = validate(schema);
+
+router.get('/', controller.list);
+router.get('/new', controller.form);
+router.post('/', checkHabit, controller.create);
+
+router.get('/:id', loadItem, controller.show);
+router.get('/:id/edit', loadItem, controller.form);
+router.post('/:id', loadItem, checkHabit, controller.update);
+router.post('/:id/delete', loadItem, controller.remove);
+
 module.exports = router;

@@ -1,6 +1,4 @@
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 body {
   margin: 0;
   background: #faf7f5;
@@ -8,9 +6,7 @@ body {
   font: 16px/1.5 system-ui;
   overflow-wrap: anywhere;
 }
-main,
-nav,
-footer {
+main, nav, footer {
   width: min(1040px, 92%);
   margin: auto;
 }
@@ -18,18 +14,13 @@ header {
   background: white;
   border-bottom: 1px solid #eee2e7;
 }
-nav,
-.row,
-article,
-.filters {
+nav, .row, article, .filters {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 18px;
 }
-nav {
-  padding: 20px 0;
-}
+nav { padding: 20px 0; }
 .brand {
   font-size: 22px;
   margin-right: auto;
@@ -39,9 +30,7 @@ a {
   text-decoration: none;
   font-weight: 600;
 }
-a:hover {
-  text-decoration: underline;
-}
+a:hover { text-decoration: underline; }
 main {
   padding: 46px 0;
   min-height: 74vh;
@@ -55,10 +44,7 @@ h1 {
   justify-content: space-between;
   margin: 16px 0;
 }
-.row h1,
-p {
-  margin: 4px 0;
-}
+.row h1, p { margin: 4px 0; }
 small {
   display: block;
   font-size: 12px;
@@ -68,10 +54,7 @@ small {
   color: #89506c;
   margin-bottom: 4px;
 }
-article,
-section,
-.grid,
-.filters {
+article, section, .grid, .filters {
   background: white;
   border: 1px solid #ecdee5;
   border-radius: 18px;
@@ -81,9 +64,7 @@ article {
   margin: 10px 0;
   padding: 15px 23px;
 }
-article div,
-.filters label,
-.row label {
+article div, .filters label, .row label {
   flex: 1;
   min-width: 130px;
 }
@@ -104,25 +85,14 @@ article span {
   gap: 22px;
   padding: 30px;
 }
-.filters,
-.panel {
-  background: #f5e3e9;
-}
-.filters,
-form.row {
-  align-items: end;
-}
-.panel {
-  padding: 7%;
-}
+.filters, .panel { background: #f5e3e9; }
+.filters, form.row { align-items: end; }
+.panel { padding: 7%; }
 label {
   font-weight: 600;
   font-size: 14px;
 }
-input,
-select,
-button,
-.btn {
+input, select, button, .btn {
   font: inherit;
   background: white;
   border: 1px solid #dacbd2;
@@ -130,15 +100,13 @@ button,
   padding: 11px;
   min-height: 46px;
 }
-input,
-select {
+input, select {
   display: block;
   width: 100%;
   margin-top: 6px;
   font-weight: 400;
 }
-button,
-.btn {
+button, .btn {
   background: #782449;
   color: white;
   border: 0;
@@ -146,13 +114,8 @@ button,
   padding: 11px 21px;
   font-weight: 600;
 }
-[role='alert'],
-.danger {
-  color: #a51c36;
-}
-.danger {
-  background: #ffe5e6;
-}
+[role='alert'], .danger { color: #a51c36; }
+.danger { background: #ffe5e6; }
 footer {
   padding: 24px 0;
   border-top: 1px solid #dccdd5;
@@ -163,8 +126,7 @@ footer {
     grid-template-columns: 1fr;
     padding: 18px;
   }
-  .brand,
-  article div {
+  .brand,   article div {
     flex-basis: 100%;
   }
   nav {
